@@ -134,7 +134,14 @@ rm -rf node_modules
 npm install
 npm run build
 npx prisma db push
+npm run db:apply-blog
 mkdir -p tmp && touch tmp/restart.txt
+```
+
+После обновления с блогом (один раз, если `db push` не подтянул enum `BLOG`):
+
+```bash
+npm run db:apply-blog
 ```
 
 **Обычное обновление** (без `package.json` / без схемы Prisma):
@@ -257,6 +264,8 @@ mkdir -p tmp && touch tmp/restart.txt
 | `Prisma only supports Node.js 20.19+` | Node 20.18 в `.node` | `./scripts/beget-install-node.sh`, затем `rm -rf node_modules && npm install` |
 | `EBADENGINE` Prisma | то же | обновить Node, не игнорировать |
 | Passenger «something went wrong» | нет сборки / нет `.env` / ошибка старта | `./scripts/beget-diagnose.sh`, смотреть `tmp/passenger.log` |
+| Фото врачей 400 на `/_next/image` | оптимизатор без sharp на Beget | в `next.config` — `images.unoptimized: true`; после деплоя пересобрать |
+| Фото врача «загрузилось», но 404 | Next отдаёт `standalone/public`, upload писал только в корень | залить `server.js` + `scripts/sync-doctor-images.cjs`, `touch tmp/restart.txt`; файлы держать в `public/images/doctors/` |
 
 ---
 

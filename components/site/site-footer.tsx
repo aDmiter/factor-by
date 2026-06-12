@@ -51,6 +51,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/blog" className="site-footer__link">
+                Полезно знать
+              </Link>
+            </li>
+            <li>
               <Link href="/contacts" className="site-footer__link">
                 Контакты
               </Link>
@@ -87,6 +92,15 @@ export function SiteFooter() {
 
       <div className="site-footer__bottom">
         © {new Date().getFullYear()} Clevermed. Все права защищены.
+        <br />
+        <a
+          href="https://webo.by"
+          className="site-footer__link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Создание сайта WEBO.by
+        </a>
       </div>
     </footer>
   );

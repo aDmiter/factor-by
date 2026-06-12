@@ -1,38 +1,4 @@
-const CYRILLIC_TO_LATIN: Record<string, string> = {
-  а: "a",
-  б: "b",
-  в: "v",
-  г: "g",
-  д: "d",
-  е: "e",
-  ё: "e",
-  ж: "zh",
-  з: "z",
-  и: "i",
-  й: "y",
-  к: "k",
-  л: "l",
-  м: "m",
-  н: "n",
-  о: "o",
-  п: "p",
-  р: "r",
-  с: "s",
-  т: "t",
-  у: "u",
-  ф: "f",
-  х: "h",
-  ц: "ts",
-  ч: "ch",
-  ш: "sh",
-  щ: "sch",
-  ъ: "",
-  ы: "y",
-  ь: "",
-  э: "e",
-  ю: "yu",
-  я: "ya",
-};
+import { slugifyText } from "@/lib/slug";
 
 export function formatDoctorName(parts: {
   lastName: string;
@@ -46,18 +12,7 @@ export function formatDoctorName(parts: {
 }
 
 export function slugifyDoctorName(name: string): string {
-  const lower = name.trim().toLowerCase();
-  let result = "";
-  for (const char of lower) {
-    if (CYRILLIC_TO_LATIN[char] !== undefined) {
-      result += CYRILLIC_TO_LATIN[char];
-    } else if (/[a-z0-9]/.test(char)) {
-      result += char;
-    } else if (/\s|-/.test(char)) {
-      result += "-";
-    }
-  }
-  return result.replace(/-+/g, "-").replace(/^-|-$/g, "");
+  return slugifyText(name);
 }
 
 export function parseFullName(fullName: string): {

@@ -122,7 +122,7 @@ Plus Jakarta Sans (`app/layout.tsx`), поддержка кириллицы.
 - Вход: **логин или email** + пароль (`/admin/login`). Без обхода через `.env` в production.
 - **Суперадминистратор** (`SUPER_ADMIN`) — полный доступ ко всем разделам.
 - **Администратор** (`ADMIN`) — доступ по матрице прав `UserPermission` (просмотр / изменение на раздел).
-- Разделы прав: `DASHBOARD`, `SERVICES`, `DOCTORS`, `ONLINE_BOOKINGS`, `APPOINTMENTS`, `SETTINGS`, `SEO`, `REVIEWS`, `CONTENT`, `USERS`.
+- Разделы прав: `DASHBOARD`, `SERVICES`, `DOCTORS`, `ONLINE_BOOKINGS`, `APPOINTMENTS`, `SETTINGS`, `SEO`, `REVIEWS`, `CONTENT`, `BLOG`, `USERS`.
 - Управление пользователями: `/admin/users` (только при праве `USERS` + write; назначать `SUPER_ADMIN` может только суперадмин).
 - Безопасность входа: bcrypt (12 раундов), блокировка после 5 ошибок (15 мин), rate-limit по IP, аудит `LoginAttempt`, единое сообщение об ошибке, timing-safe сравнение пароля.
 - Код: `lib/auth/rbac.ts`, `lib/auth/password.ts`, `lib/auth/login-security.ts`, `lib/auth/require-permission.ts`.
@@ -170,6 +170,10 @@ npm run start
 ```
 
 ## 7. Схема базы данных (Prisma)
+
+### BlogArticle / BlogTag
+
+Медицинский блог («Полезно знать»): `BlogArticle` (`title`, `slug`, `content` HTML, `excerpt`, `coverImageUrl`, `published`, `publishedAt`), теги через `BlogTag` + `BlogArticleTag`. Публично: `/blog`, `/blog/[slug]`. Админка: `/admin/blog` (раздел `BLOG`). Обложки: `public/images/blog/`.
 
 ### PageSeo
 

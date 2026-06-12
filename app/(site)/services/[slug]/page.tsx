@@ -1,6 +1,7 @@
 import { ServiceLandingPage } from "@/components/site/service-landing-page";
 import { fetchPublishedDoctors } from "@/lib/doctors-server";
 import { metadataForPath } from "@/lib/page-seo-server";
+import { fetchServiceLandingPrices } from "@/lib/service-landing-prices";
 import {
   getServiceBySlug,
   SERVICE_SLUGS,
@@ -27,12 +28,31 @@ export default async function ServiceDetailRoute({ params }: PageProps) {
   const content = getServiceBySlug(slug);
   if (!content) notFound();
 
-  let doctors: Awaited<ReturnType<typeof fetchPublishedDoctors>> = [];
-  try {
-    doctors = await fetchPublishedDoctors();
-  } catch (error) {
-    console.error("[services] Failed to load doctors:", error);
+  const [doctorsResult, pricesResult] = await Promise.allSettled([
+    fetchPublishedDoctors(),
+    fetchServiceLandingPrices(slug),
+  ]);
+
+  if (doctorsResult.status === "rejected") {
+    console.error("[services] Failed to load doctors:", doctorsResult.reason);
+  }
+  if (pricesResult.status === "rejected") {
+    console.error("[services] Failed to load prices:", pricesResult.reason);
   }
 
-  return <ServiceLandingPage content={content} doctors={doctors} />;
+  const doctors =
+    doctorsResult.status === "fulfilled" ? doctorsResult.value : [];
+  const livePrices =
+    pricesResult.status === "fulfilled" ? pricesResult.value : null;
+
+  const pageContent = {
+    ...content,
+    priceFrom: livePrices?.priceFrom ?? content.priceFrom,
+    diagnostics:
+      livePrices && livePrices.diagnostics.length > 0
+        ? livePrices.diagnostics
+        : content.diagnostics,
+  };
+
+  return <ServiceLandingPage content={pageContent} doctors={doctors} />;
 }

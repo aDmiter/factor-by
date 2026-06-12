@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   experimental: {
     // Beget Docker: не плодить много worker-потоков при сборке
     cpus: 1,
+    serverActions: {
+      bodySizeLimit: "10mb",
+    },
   },
   outputFileTracingIncludes: {
     "/*": [
@@ -29,6 +32,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Beget/Passenger: без sharp `/_next/image` отдаёт 400 для локальных файлов
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

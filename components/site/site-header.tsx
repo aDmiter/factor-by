@@ -14,12 +14,17 @@ import { SERVICE_ICONS } from "@/lib/service-icons";
 const navItems = [
   { href: "/prices", label: "Цены" },
   { href: "/doctors", label: "Врачи" },
+  { href: "/blog", label: "Полезно знать" },
   { href: "/about", label: "О нас" },
   { href: "/contacts", label: "Контакты" },
 ];
 
 function isServicesActive(pathname: string) {
   return pathname === "/services" || pathname.startsWith("/services/");
+}
+
+function isBlogActive(pathname: string) {
+  return pathname === "/blog" || pathname.startsWith("/blog/");
 }
 
 function ServiceSubmenuIcon({ slug }: { slug: string }) {
@@ -38,6 +43,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesActive = isServicesActive(pathname);
+  const blogActive = isBlogActive(pathname);
 
   useEffect(() => {
     setServicesOpen(false);
@@ -122,7 +128,9 @@ export function SiteHeader() {
               href={item.href}
               className={cn(
                 "site-header__link",
-                pathname === item.href && "site-header__link--active",
+                (pathname === item.href ||
+                  (item.href === "/blog" && blogActive)) &&
+                  "site-header__link--active",
               )}
             >
               {item.label}
@@ -218,7 +226,9 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   className={cn(
                     "site-header__mobile-link",
-                    pathname === item.href && "site-header__mobile-link--active",
+                    (pathname === item.href ||
+                      (item.href === "/blog" && blogActive)) &&
+                      "site-header__mobile-link--active",
                   )}
                 >
                   {item.label}

@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
@@ -17,6 +17,16 @@ cpSync(staticSrc, staticDest, { recursive: true });
 const publicSrc = path.join(root, "public");
 const publicDest = path.join(standalone, "public");
 cpSync(publicSrc, publicDest, { recursive: true });
+
+const doctorsSrc = path.join(publicSrc, "images", "doctors");
+const doctorsDest = path.join(publicDest, "images", "doctors");
+if (existsSync(doctorsSrc)) {
+  mkdirSync(doctorsDest, { recursive: true });
+  for (const name of readdirSync(doctorsSrc)) {
+    if (!/\.(jpe?g|png|webp)$/i.test(name)) continue;
+    cpSync(path.join(doctorsSrc, name), path.join(doctorsDest, name));
+  }
+}
 
 const prismaSrc = path.join(root, "prisma");
 const prismaDest = path.join(standalone, "prisma");

@@ -28,8 +28,10 @@ try {
 
 process.env.NODE_ENV = "production";
 process.env.HOSTNAME = "127.0.0.1";
+process.env.CLEVERMED_PROJECT_ROOT = root;
 
 const standaloneDir = path.join(root, ".next", "standalone");
+process.env.CLEVERMED_STANDALONE_DIR = standaloneDir;
 const entry = path.join(standaloneDir, "server.js");
 
 if (!fs.existsSync(entry)) {
@@ -40,6 +42,12 @@ if (!fs.existsSync(entry)) {
 
 if (!fs.existsSync(path.join(root, ".env"))) {
   log("Нет файла .env в корне проекта");
+}
+
+const { syncUploadedImages } = require("./scripts/sync-doctor-images.cjs");
+const syncedImages = syncUploadedImages(root);
+if (syncedImages > 0) {
+  log(`uploaded images synced to standalone: ${syncedImages}`);
 }
 
 const isPassenger = typeof PhusionPassenger !== "undefined";

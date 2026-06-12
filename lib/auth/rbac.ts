@@ -69,6 +69,11 @@ export const ADMIN_SECTION_META: Record<
     path: "/admin/content",
     description: "О нас, контакты, партнёры",
   },
+  BLOG: {
+    label: "Полезно знать",
+    path: "/admin/blog",
+    description: "Статьи медицинского блога",
+  },
   USERS: {
     label: "Пользователи",
     path: "/admin/users",
@@ -91,6 +96,7 @@ export const PERMISSION_SECTIONS_ORDER: AdminSection[] = [
   "SEO",
   "REVIEWS",
   "CONTENT",
+  "BLOG",
   "USERS",
 ];
 
@@ -104,6 +110,7 @@ const PATH_TO_SECTION: { prefix: string; section: AdminSection }[] = [
   { prefix: "/admin/seo", section: "SEO" },
   { prefix: "/admin/reviews", section: "REVIEWS" },
   { prefix: "/admin/content", section: "CONTENT" },
+  { prefix: "/admin/blog", section: "BLOG" },
   { prefix: "/admin", section: "DASHBOARD" },
 ];
 

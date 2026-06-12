@@ -1,0 +1,205 @@
+/* BEM: Blog «Полезно знать» */
+.blog-page {
+  background: var(--color-neutral-bg);
+  padding: 3rem 0 4rem;
+}
+
+.blog-page__header {
+  margin-bottom: 2.5rem;
+}
+
+.blog-page__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.blog-page__lead {
+  margin-top: 0.75rem;
+  max-width: 40rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-primary-dark) 65%, transparent);
+}
+
+.blog-page__grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .blog-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .blog-page__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--color-glass-border);
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(15px);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(1, 97, 67, 0.08);
+}
+
+.blog-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--color-secondary-mint);
+}
+
+.blog-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.blog-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.blog-card__tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-primary-green);
+}
+
+.blog-card__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-primary-dark);
+}
+
+.blog-card__excerpt {
+  margin-top: 0.5rem;
+  flex: 1;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-primary-dark) 60%, transparent);
+}
+
+.blog-card__more {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary-green);
+}
+
+.blog-page__empty {
+  border-radius: 1rem;
+  border: 1px dashed var(--color-neutral-border);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: color-mix(in srgb, var(--color-primary-dark) 50%, transparent);
+}
+
+/* Article detail */
+.blog-article {
+  background: var(--color-neutral-bg);
+  padding: 2.5rem 0 4rem;
+}
+
+.blog-article__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-primary-green);
+}
+
+.blog-article__cover {
+  position: relative;
+  margin-bottom: 2rem;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-secondary-mint);
+}
+
+.blog-article__title {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-primary-dark);
+}
+
+.blog-article__meta {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: color-mix(in srgb, var(--color-primary-dark) 55%, transparent);
+}
+
+.blog-article__tag {
+  border-radius: 9999px;
+  background: var(--color-secondary-mint);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary-green);
+}
+
+.blog-article__content {
+  margin-top: 2rem;
+  max-width: 48rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-primary-dark);
+}
+
+.blog-article__content h2,
+.blog-article__content h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.blog-article__content p {
+  margin-bottom: 1rem;
+}
+
+.blog-article__content ul,
+.blog-article__content ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.blog-article__content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 1rem 0;
+}
+
+.blog-article__content a {
+  color: var(--color-primary-green);
+  text-decoration: underline;
+}

@@ -40,6 +40,13 @@ const STATIC_PAGES: PageSeoEntry[] = [
       "Команда врачей Clevermed: неврологи и специалисты функциональной диагностики.",
   },
   {
+    path: "/blog",
+    label: "Полезно знать",
+    defaultTitle: "Полезно знать",
+    defaultDescription:
+      "Медицинский блог Clevermed: полезные статьи о неврологии, диагностике и здоровье.",
+  },
+  {
     path: "/about",
     label: "О нас",
     defaultTitle: "О нас",

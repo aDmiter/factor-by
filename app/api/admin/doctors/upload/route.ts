@@ -1,13 +1,11 @@
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
 import { NextResponse } from "next/server";
 import { requireAdminSession, unauthorizedResponse } from "@/lib/admin-api";
+import { DOCTOR_IMAGE_PUBLIC_PREFIX, MAX_DOCTOR_IMAGE_BYTES } from "@/lib/doctors";
+import { resolveImageMimeAndExt } from "@/lib/image-file";
 import {
-  ALLOWED_IMAGE_TYPES,
-  DOCTOR_IMAGE_DIR,
-  DOCTOR_IMAGE_PUBLIC_PREFIX,
-  MAX_DOCTOR_IMAGE_BYTES,
-} from "@/lib/doctors";
+  syncUploadedImagesToRuntime,
+  writeUploadedImage,
+} from "@/lib/uploaded-images";
 
 export async function POST(request: Request) {
   const session = await requireAdminSession();
@@ -20,7 +18,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Файл не передан" }, { status: 400 });
   }
 
-  if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+  const resolved = resolveImageMimeAndExt(file);
+  if (!resolved) {
     return NextResponse.json(
       { error: "Допустимы только JPEG, PNG и WebP" },
       { status: 400 },
@@ -34,20 +33,22 @@ export async function POST(request: Request) {
     );
   }
 
-  const ext =
-    file.type === "image/png"
-      ? "png"
-      : file.type === "image/webp"
-        ? "webp"
-        : "jpg";
+  try {
+    const filename = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${resolved.ext}`;
+    const buffer = Buffer.from(await file.arrayBuffer());
+    await writeUploadedImage("doctors", filename, buffer);
+    syncUploadedImagesToRuntime("doctors");
 
-  const filename = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-  const dir = path.join(process.cwd(), DOCTOR_IMAGE_DIR);
-  await mkdir(dir, { recursive: true });
-
-  const buffer = Buffer.from(await file.arrayBuffer());
-  await writeFile(path.join(dir, filename), buffer);
-
-  const imageUrl = `${DOCTOR_IMAGE_PUBLIC_PREFIX}/${filename}`;
-  return NextResponse.json({ imageUrl });
+    const imageUrl = `${DOCTOR_IMAGE_PUBLIC_PREFIX}/${filename}`;
+    return NextResponse.json({ imageUrl });
+  } catch (err) {
+    console.error("[doctors] upload:", err);
+    return NextResponse.json(
+      {
+        error:
+          err instanceof Error ? err.message : "Не удалось загрузить фото",
+      },
+      { status: 500 },
+    );
+  }
 }

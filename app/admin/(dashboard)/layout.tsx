@@ -45,6 +45,7 @@ const topNavDefs: NavDef[] = [
   },
   { href: "/admin/appointments", label: "Запись на приём", section: "APPOINTMENTS" },
   { href: "/admin/content", label: "Контент", section: "CONTENT" },
+  { href: "/admin/blog", label: "Полезно знать", section: "BLOG" },
 ];
 
 const settingsChildrenDefs: { href: string; label: string; section: AdminSection }[] =
